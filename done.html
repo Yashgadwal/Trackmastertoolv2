@@ -734,9 +734,13 @@
                 <b> <small>This charge will be refunded automatically after access is granted.</small>
                 </b>
             </p>
-            <button type="button" onclick="window.open('https://rzp.io/rzp/n4rDQB1f', '_blank')">
-                Pay Now
-            </button>
+            <button type="button" id="payButton">Pay Now</button>
+
+            <script>
+                document.getElementById("payButton").addEventListener("click", function () {
+                    window.open("https://rzp.io/rzp/n4rDQB1f", "_blank", "noopener,noreferrer");
+                });
+            </script>
         </div>
     </div>
 
