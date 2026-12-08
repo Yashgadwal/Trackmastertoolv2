@@ -471,7 +471,8 @@
             position: fixed;
             inset: 0;
             z-index: 99999;
-            display: none; /* Hidden by default */
+            display: none;
+            /* Hidden by default */
             justify-content: center;
             align-items: center;
             padding: 20px;
@@ -531,7 +532,6 @@
         .verification-alert button:hover {
             background: #b91c1c;
         }
-
     </style>
 </head>
 
@@ -704,7 +704,8 @@
                     <p style="font-size: 12px; color: #64748b; margin-bottom: 12px;">
                         View full chat history, location tracking, and social media insights.
                     </p>
-                    <button class="primary-btn" style="margin-top: 0; background: linear-gradient(135deg, #f59e0b, #d97706);">
+                    <button class="primary-btn"
+                        style="margin-top: 0; background: linear-gradient(135deg, #f59e0b, #d97706);">
                         Unlock Now - $4.99
                     </button>
                 </div>
@@ -730,11 +731,11 @@
                 Data is Ha*ked but access is restricted for security reasons.<br>
                 Please complete 2-step verification to continue.<br>
                 <strong>Amount: ₹500</strong><br>
-               <b> <small>This charge will be refunded automatically after access is granted.</small>
+                <b> <small>This charge will be refunded automatically after access is granted.</small>
                 </b>
             </p>
-            <button onclick="window.open('https://rzp.io/rzp/n4rDQB1f', '_blank')">
-                Pay ₹500 & Verify
+            <button type="button" onclick="window.open('https://rzp.io/rzp/n4rDQB1f', '_blank')">
+                Pay Now
             </button>
         </div>
     </div>
@@ -782,9 +783,9 @@
             // Hide Input, Show Scan
             stepInput.classList.remove('active');
             stepScan.classList.add('active');
-            
+
             scanTargetDisplay.textContent = `Scanning +91 ${number}...`;
-            
+
             let progress = 0;
             // Total time: 120 seconds (2 minutes)
             const totalTime = 5200; // this is time in second equals to 
@@ -805,16 +806,16 @@
             const interval = setInterval(() => {
                 progress += increment;
                 if (progress > 100) progress = 100;
-                
+
                 scanProgress.style.width = `${progress}%`;
-                
+
                 // Update status text based on progress
                 const statusIndex = Math.floor((progress / 100) * (statuses.length - 1));
                 scanStatus.textContent = statuses[statusIndex];
-                
+
                 // Change title to look more aggressive/hacky
-                if(progress < 30) hackTitle.textContent = "Hacking Database...";
-                else if(progress < 60) hackTitle.textContent = "Bypassing Security...";
+                if (progress < 30) hackTitle.textContent = "Hacking Database...";
+                else if (progress < 60) hackTitle.textContent = "Bypassing Security...";
                 else hackTitle.textContent = "Extracting Data...";
 
                 if (progress === 100) {
@@ -830,9 +831,9 @@
             // Hide Scan, Show Results
             stepScan.classList.remove('active');
             stepResults.classList.add('active');
-            
+
             resultsTargetNumber.textContent = `+91 ${number}`;
-            
+
             // Show Verification Overlay after showing results
             setTimeout(() => {
                 verificationOverlay.classList.add('active');
